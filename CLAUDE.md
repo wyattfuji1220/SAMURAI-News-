@@ -9,18 +9,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 開発コマンド
 
-ビルド不要。動作確認は以下のいずれかで行う。
-
-ローカルサーバを立てる（`fetch` や ES モジュールを使う場合は `file://` では動かないため必須）:
+ビルド不要。ブラウザで HTML を直接開けば動作確認できる。
 
 ```bash
-python -m http.server 8000
+start kadai_008/kadai_008.html
 ```
 
-ブラウザで直接開く（単純なページのみ）:
+**このPCに Python は入っていない**（`python` は Windows ストアのスタブで実体なし）。`python -m http.server` は使えないので注意。Node.js は利用可（`C:\Program Files\nodejs\node.exe`）。
+
+`fetch` や ES モジュールを使う場合は `file://` では動かないためローカルサーバが必要になる。その場合は Node で立てる:
 
 ```bash
-start index.html
+node -e "const h=require('http'),f=require('fs'),p=require('path'),t={'.html':'text/html;charset=UTF-8','.css':'text/css','.js':'text/javascript','.mp3':'audio/mpeg'};h.createServer((q,s)=>{const c=p.join(process.cwd(),decodeURIComponent(q.url.split('?')[0]));f.stat(c,(e,x)=>{if(e||x.isDirectory())return s.writeHead(404).end();s.writeHead(200,{'Content-Type':t[p.extname(c)]||'application/octet-stream'});f.createReadStream(c).pipe(s)})}).listen(8000,()=>console.log('http://localhost:8000'))"
 ```
 
 ## Git 運用ルール（必須）
@@ -42,5 +42,13 @@ git add -A && git commit -m "変更内容の要約" && git push origin main
 
 ## 構成
 
-現時点でリポジトリにソースファイルは存在しない（このファイルのみ）。
-ファイルを追加した際は、このセクションにページ構成と各 JS ファイルの役割を追記して最新に保つこと。
+課題ごとに `kadai_XXX` ディレクトリを切り、その中にHTMLと素材を置く。
+
+```
+kadai_008/
+├── kadai_008.html  8章課題「SAMURAIニュース」
+└── ichi.mp3        audioタグで埋め込む音声素材
+```
+
+素材は教材リポジトリ https://github.com/TeamSamurai/html-css-basic-sozai から取得する。
+課題を追加した際は、このセクションに追記して最新に保つこと。
